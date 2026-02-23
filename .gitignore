@@ -1,0 +1,6 @@
+.venv/
+plots/
+https:/
+__pycache__/
+*.pyc
+.env
