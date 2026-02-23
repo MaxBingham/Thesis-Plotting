@@ -173,7 +173,7 @@ Examples:
     parser.add_argument('--results-dir', type=Path,
         default=Path('/media/max/Linux Mint 21_3 Cinnamon 64-bit/Results/Localization(to be plotted)/Results_RangeBias'))
     parser.add_argument('--output-dir', type=Path,
-        default=Path('/home/max/Development/Localization Plotting Logic/plots'))
+        default=Path(__file__).resolve().parent / 'plots')
     parser.add_argument('--sequences', nargs='+', default=None)
     parser.add_argument('--visibility', nargs='+', type=int, default=None)
     parser.add_argument('--skip-maps', action='store_true', help='Skip trajectory map plots')

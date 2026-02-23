@@ -48,6 +48,16 @@ python3 Plotting_Evo.py \
     --results-dir "/path/to/results"
 ```
 
+**Concrete example** (fog/distance experiment on external drive):
+
+```bash
+python3 Plotting_Evo.py \
+    --csv-file \
+    "/media/ubuntu/Linux Mint 21_3 Cinnamon 64-bit/Results_Final/Localization/localization_metrics_fog_distance_seq00_01_02_03_04_05_06_07_08_09_10_20260223_115616.csv" \
+    --results-dir \
+    "/media/ubuntu/Linux Mint 21_3 Cinnamon 64-bit/Results_Final/Localization/results"
+```
+
 **Filter by sequence and visibility:**
 
 ```bash
