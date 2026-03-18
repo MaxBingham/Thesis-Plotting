@@ -17,10 +17,10 @@ import matplotlib.pyplot as plt
 matplotlib.use('Agg')
 plt.rcParams.update({
     'font.family': 'serif',
-    'font.size': 10,
-    'axes.labelsize': 11,
-    'axes.titlesize': 12,
-    'legend.fontsize': 9,
+    'font.size': 11,
+    'axes.labelsize': 12,
+    'axes.titlesize': 13,
+    'legend.fontsize': 10,
     'figure.dpi': 150,
     'savefig.bbox': 'tight',
 })
@@ -123,13 +123,13 @@ def plot_metrics_vs_visibility(df_seq, seq, output_dir):
     rpe_mean = df_sorted['rpe_mean'].values
     rpe_std  = df_sorted['rpe_std'].values
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6))
 
-    ax1.plot(visibility, ape_mean, 'b-o',
-             linewidth=2, markersize=6, markeredgecolor='darkblue', markeredgewidth=1,
+    ax1.plot(visibility, ape_mean, 'o-', color='#3498db',
+             linewidth=2.5, markersize=8, mec='darkblue',
              label='mean')
     ax1.fill_between(visibility, ape_mean - ape_std, ape_mean + ape_std,
-                     alpha=0.2, color='blue', label='±1 std')
+                     alpha=0.2, color='#3498db', label='±1 std')
     ax1.set_xlabel('Visibility [m]')
     ax1.set_ylabel('APE [m]')
     ax1.set_title(f'APE vs Visibility - Seq {seq}', fontweight='bold')
@@ -137,11 +137,11 @@ def plot_metrics_vs_visibility(df_seq, seq, output_dir):
     ax1.grid(True, alpha=0.3)
     ax1.set_xlim(visibility.min() - 10, visibility.max() + 10)
 
-    ax2.plot(visibility, rpe_mean, 'r-o',
-             linewidth=2, markersize=6, markeredgecolor='darkred', markeredgewidth=1,
+    ax2.plot(visibility, rpe_mean, 'o-', color='#e74c3c',
+             linewidth=2.5, markersize=8, mec='darkred',
              label='mean')
     ax2.fill_between(visibility, rpe_mean - rpe_std, rpe_mean + rpe_std,
-                     alpha=0.2, color='red', label='±1 std')
+                     alpha=0.2, color='#e74c3c', label='±1 std')
     ax2.set_xlabel('Visibility [m]')
     ax2.set_ylabel('RPE [m]')
     ax2.set_title(f'RPE vs Visibility - Seq {seq}', fontweight='bold')
